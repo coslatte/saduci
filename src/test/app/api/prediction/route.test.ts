@@ -17,7 +17,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 describe("prediction route handler", () => {
   it("returns the upstream probability when the platform endpoint succeeds", async () => {
     const fetchStub: FetchHandler = (input) => {
-      expect(String(input)).toContain("/prediccion");
+      expect(String(input)).toContain("/api/predictions");
       return Promise.resolve(jsonResponse({ probability: 0.81 }));
     };
 
@@ -47,11 +47,11 @@ describe("prediction route handler", () => {
       calls += 1;
       const url = String(input);
 
-      if (url.includes("/prediccion")) {
+      if (url.startsWith("http://localhost:8000")) {
         return Promise.resolve(jsonResponse({ detail: "Not Found" }, 404));
       }
 
-      expect(url).toContain("/predictions");
+      expect(url).toContain("8002/predictions");
       return Promise.resolve(
         jsonResponse({ prediction: { risk_score: 0.73 } }),
       );
@@ -73,7 +73,7 @@ describe("prediction route handler", () => {
       fetchStub,
     );
 
-    expect(calls).toBe(2);
+    expect(calls).toBe(4);
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("application/json");
   });
