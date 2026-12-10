@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "bun test --preload ./src/test/setup.ts",
     "test:e2e": "node e2e/ux.mjs",
+    "test:e2e:hospital-survival": "node e2e/hospital-survival.mjs",
     "test:watch": "bun test --watch --preload ./src/test/setup.ts"
   },
   "dependencies": {
