@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-docs_root="${SADUCI_DOCS_ROOT:-$HOME/[private]/[private]/projects/saduci/fuentes-repositorio/docs}"
+docs_root="${SADUCI_DOCS_ROOT:?Define SADUCI_DOCS_ROOT como directorio local de documentación}"
 diagram_dir="$docs_root/sistema/diagramas"
 
 command -v d2 >/dev/null 2>&1 || {

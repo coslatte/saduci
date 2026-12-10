@@ -21,7 +21,7 @@ Usa este flujo al modificar código que cambia lo que una persona clínica o adm
 2. Actualiza la sección de `${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md` que cambió. Actualiza `${SADUCI_DOCS_ROOT}/sistema/API_ENDPOINTS.md` si cambia la superficie HTTP, y registra el cambio relevante en `${SADUCI_DOCS_ROOT}/sistema/CHANGELOG.md`.
 3. Actualiza la fuente D2 correspondiente en `${SADUCI_DOCS_ROOT}/sistema/diagramas/*.d2`. La arquitectura general debe reflejar todo cambio entre capas o servicios; los diagramas de módulo deben reflejar cambios de flujo dentro de ese caso de uso.
 4. Regenera las imágenes mediante `scripts/render_diagrams.sh`. No edites a mano GIF o SVG generados.
-5. Revisa el README español e inglés cuando cambie arquitectura general o un flujo mostrado allí; ambos deben enlazar a las imágenes generadas y seguir reflejando la topología actual.
+5. Revisa el README público vigente cuando cambie la arquitectura general o un flujo mostrado allí. Mantén sus enlaces e imágenes disponibles y refleja la topología actual.
 
 ## Diagramas
 
