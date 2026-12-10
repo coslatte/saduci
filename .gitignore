@@ -26,3 +26,5 @@
 
 
 data
+apps/core/src/prediction/models/hospital-survival/
+apps/core/artifacts/hospital-survival/

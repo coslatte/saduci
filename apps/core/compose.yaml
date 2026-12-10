@@ -172,9 +172,11 @@ services:
       - HUGGINGFACE_API_TOKEN=${HUGGINGFACE_API_TOKEN:-}
       - HUGGINGFACE_TIMEOUT_SECONDS=${HUGGINGFACE_TIMEOUT_SECONDS:-30}
       - PREDICTION_MODEL_PATH=/app/models/v1/new_workflow.joblib
+      - HOSPITAL_SURVIVAL_MODEL_PATH=/app/private/hospital-survival/model.pkl
       - GATEWAY_URL=http://api-gateway:7000
     volumes:
       - prediction-narrative-model:/app/models/llm
+      - ./artifacts/hospital-survival:/app/private/hospital-survival:ro
     depends_on:
       prediction-db:
         condition: service_healthy

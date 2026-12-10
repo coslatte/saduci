@@ -42,6 +42,7 @@ const ROUTE_NAMES_MAP: Record<string, string> = {
   "/records/predictions": "Registro predicciones",
   "/simulation": "Realizar simulación",
   "/prediction": "Realizar predicción",
+  "/hospital-survival": "Supervivencia en UCI",
   "/statistics": "Pruebas estadísticas",
   "/records/statistics": "Registro pruebas estadísticas",
   "/prediction/explanations": "Explicaciones predicciones",

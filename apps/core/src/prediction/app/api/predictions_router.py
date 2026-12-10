@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 from app.models.database import get_db
 from app.services.diagnoses import list_diagnoses, list_respiratory_insufficiency_types
 from shared_core.schemas.diagnosis import DiagnosisResponse
+from shared_core.schemas.hospital_survival import HospitalSurvivalRequest, HospitalSurvivalResponse
+from app.services.hospital_survival import create_hospital_survival_prediction
 from app.services.prediction_service import (
     create_prediction,
     create_platform_prediction,
@@ -28,6 +30,16 @@ from shared_core.schemas import (
 )
 
 router = APIRouter(tags=["predictions"])
+
+
+@router.post("/hospital-survival", response_model=HospitalSurvivalResponse)
+async def predict_hospital_survival(
+    request: HospitalSurvivalRequest,
+    db: Session = Depends(get_db),
+    x_user_id: int | None = Header(default=None, alias="X-User-ID"),
+    x_user_username: str | None = Header(default=None, alias="X-User-Username"),
+):
+    return await create_hospital_survival_prediction(db, request, x_user_id, x_user_username)
 
 
 @router.post("/predictions", response_model=PredictionResponse)

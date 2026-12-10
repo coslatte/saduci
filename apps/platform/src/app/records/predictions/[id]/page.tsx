@@ -54,6 +54,11 @@ const STATUS_BADGE: Record<PredictionRecordStatus, "success" | "default"> = {
 };
 
 const FEATURE_LABELS: Record<string, string> = {
+  age: "Edad",
+  diagnosis_1: "Diagnóstico principal",
+  diagnosis_2: "Diagnóstico secundario",
+  ventilation_hours: "Ventilación (horas)",
+  stay_days: "Estancia (días)",
   edad: "Edad",
   diag_ing1: "Diag. Ingreso 1",
   diag_ing2: "Diag. Ingreso 2",
@@ -260,18 +265,24 @@ export default function PredictionDetailPage() {
   const sourceModel = detail
     ? getPredictionModelProvenance(detail.prediction)
     : null;
+  const isHospitalSurvival = detail?.modelName === "hospital_survival";
   const explanationUnavailable =
     explanationUnavailableMessage ??
-    (detail && !explainRequest
-      ? PREDICTION_WORKFLOW_COPY.missingStoredInputs
-      : detail && !sourceModel
-        ? PREDICTION_WORKFLOW_COPY.missingModelProvenance
-        : null);
+    (detail?.modelName === "hospital_survival"
+      ? "La explicación no está disponible para este modelo."
+      : detail && !explainRequest
+        ? PREDICTION_WORKFLOW_COPY.missingStoredInputs
+        : detail && !sourceModel
+          ? PREDICTION_WORKFLOW_COPY.missingModelProvenance
+          : null);
   const exportRows: [string, string][] = detail
     ? [
         ["Paciente", detail.record.patientId],
         ["Resultado", detail.record.outcome],
-        ["Probabilidad", `${(detail.record.probability * 100).toFixed(1)}%`],
+        [
+          isHospitalSurvival ? "Probabilidad de mortalidad" : "Probabilidad",
+          `${(detail.record.probability * 100).toFixed(1)}%`,
+        ],
         ["Estado", STATUS_LABELS[detail.record.status]],
         ["Creado por", detail.record.createdBy],
         ["Fecha", formatRecordDate(detail.record.createdAt)],
@@ -354,13 +365,15 @@ export default function PredictionDetailPage() {
 
       {detail && !loading && !error && (
         <div className="mb-3 flex flex-wrap justify-center gap-2 print:hidden">
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => setResimulating(true)}
-          >
-            Volver a simular
-          </Button>
+          {!isHospitalSurvival && (
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => setResimulating(true)}
+            >
+              Volver a simular
+            </Button>
+          )}
           {permissions.canEdit && (
             <Button
               variant="outline"
@@ -449,7 +462,7 @@ export default function PredictionDetailPage() {
         />
       )}
 
-      {detail && (
+      {detail && !isHospitalSurvival && (
         <SimulationRecordDialog
           open={resimulating}
           onClose={() => setResimulating(false)}
@@ -504,7 +517,9 @@ export default function PredictionDetailPage() {
               </div>
               <div>
                 <dt className="text-(length:--font-size-xs) uppercase tracking-wider text-slate-500">
-                  Probabilidad
+                  {isHospitalSurvival
+                    ? "Probabilidad de mortalidad"
+                    : "Probabilidad"}
                 </dt>
                 <dd className="break-words font-medium text-slate-900">
                   {(detail.record.probability * 100).toFixed(1)}%

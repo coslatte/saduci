@@ -2,7 +2,7 @@
 
 Directrices específicas del frontend. El panorama del monorepo está en
 `/README.md` y la arquitectura canónica en
-`docs/sistema/ARCHITECTURE.md`.
+`${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md`.
 
 ## Stack técnico
 

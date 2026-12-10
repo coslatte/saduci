@@ -104,6 +104,7 @@ describe("configuracion del sidebar", () => {
       "/home",
       "/simulation",
       "/prediction",
+      "/hospital-survival",
       "/statistics",
       "/admin/users",
       "/records",
@@ -158,6 +159,7 @@ describe("configuracion del sidebar", () => {
       "/home",
       "/simulation",
       "/prediction",
+      "/hospital-survival",
       "/statistics",
       "/records",
     ]);
@@ -166,6 +168,7 @@ describe("configuracion del sidebar", () => {
       "Dashboard",
       "Simulación",
       "Predicciones",
+      "Supervivencia en UCI",
       "Pruebas estadísticas",
       "Registros",
     ]);

@@ -28,5 +28,5 @@ duplican lo que ya se consulta con las herramientas.
 ## Fuera de este directorio
 
 La arquitectura, la API y el despliegue del sistema **no** se documentan aquí:
-viven en `docs/sistema/`. Los contratos del backend son el código en
+viven en `${SADUCI_DOCS_ROOT}/sistema/`. Los contratos del backend son el código en
 `apps/core/src/`, no la documentación.

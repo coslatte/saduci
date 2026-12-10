@@ -23,7 +23,7 @@ IMPLEMENT ─── edición directa o ast-grep si es estructural
    ▼
 VERIFY ────── formatter, lint, typecheck, tests, build
    ▼
-DOCUMENT / REMEMBER ── codebase-memory + docs/sistema/CHANGELOG.md
+DOCUMENT / REMEMBER ── codebase-memory + ${SADUCI_DOCS_ROOT}/sistema/CHANGELOG.md
 ```
 
 ## Enrutamiento
@@ -38,7 +38,7 @@ DOCUMENT / REMEMBER ── codebase-memory + docs/sistema/CHANGELOG.md
 | Impacto | `detect_changes`, `trace_path` | archivos y símbolos afectados |
 | Implementar | `Edit` / `ast-grep` | cambio acotado |
 | Verificar | comandos del proyecto | lint/tests/typecheck en verde |
-| Recordar | `docs/sistema/CHANGELOG.md` | cambio anotado |
+| Recordar | `${SADUCI_DOCS_ROOT}/sistema/CHANGELOG.md` | cambio anotado |
 
 ## Evidencia
 

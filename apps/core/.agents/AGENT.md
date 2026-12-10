@@ -1,7 +1,7 @@
 # AGENT.md — Instrucciones para agentes de IA (saduci-core)
 
 Directrices específicas del backend. El panorama del monorepo está en
-`/README.md` y la arquitectura canónica en `docs/sistema/ARCHITECTURE.md`.
+`/README.md` y la arquitectura canónica en `${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md`.
 
 ## Stack técnico
 
@@ -82,7 +82,7 @@ En `apps/core/.agents/skills/`:
 
 - `python-code-style`, `python-anti-patterns`, `python-error-handling`,
   `python-configuration`, `python-project-structure`, `python-testing-patterns`.
-- `documentation-policy` — gobernanza de `docs/sistema/`.
+- `documentation-policy` — gobernanza de `${SADUCI_DOCS_ROOT}/sistema/`.
 
 ## Testing
 
@@ -122,7 +122,7 @@ implementación salvo que la tarea lo requiera.
    servicios internos no se exponen.
 2. **Autenticación centralizada** en el gateway. Un servicio confía en los
    headers `X-User-*`; no revalida el JWT por su cuenta.
-3. **Documentación canónica** en `docs/sistema/` (`CHANGELOG.md`,
+3. **Documentación canónica** en `${SADUCI_DOCS_ROOT}/sistema/` (`CHANGELOG.md`,
    `ARCHITECTURE.md`, `API_ENDPOINTS.md`, `RUNNING.md`, `DEPLOY.md`). Sin
    `docs/` locales dentro de `apps/core`.
 4. **Secretos por entorno** (`pydantic-settings`); mantener `.env.example` al

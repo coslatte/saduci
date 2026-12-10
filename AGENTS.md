@@ -3,14 +3,14 @@
 Instrucciones compartidas para agentes de IA en este monorepo. Aplican a todo el
 repositorio; lo específico de cada aplicación vive en `apps/core/.agents/AGENT.md`
 y `apps/platform/.agents/AGENT.md`, y en `apps/*/.agents/skills/`. La metodología
-vendor-neutral está en `docs/ai/`.
+vendor-neutral está en `.agents/`.
 
 ## Fuentes de verdad
 
 | Qué | Dónde |
 |---|---|
-| Arquitectura, API, ejecución, despliegue | `docs/sistema/` |
-| Metodología de agentes y herramientas | `docs/ai/` |
+| Arquitectura, API, ejecución, despliegue | `${SADUCI_DOCS_ROOT}/sistema/` |
+| Metodología de agentes y herramientas | `.agents/` |
 | Contratos del backend | código en `apps/core/src/`, no la documentación |
 | Estado actual y cambios | `git status`, `git log` |
 
@@ -31,13 +31,13 @@ fuente con las herramientas.
 5. **Fallback.** Usa `Grep`, `Glob` y `Read` para literales, configs, archivos
    no-código y verificación, o si el MCP no está disponible.
 
-Detalle y ejemplos en `docs/ai/tooling.md` y la skill `codebase-memory-first`.
+Detalle y ejemplos en `.agents/tooling.md` y la skill `codebase-memory`.
 
 ## Flujo obligatorio
 
 No pases de la petición a la edición. Entiende, busca, navega, traza, revisa el
 historial, evalúa el impacto, implementa y verifica. El flujo completo está en
-`docs/ai/workflow.md`.
+`.agents/workflow.md`.
 
 Al cambiar un caso de uso clínico clave (autenticación y roles, pacientes,
 predicción, simulación, estadísticas o historiales), sigue
@@ -109,7 +109,7 @@ necesarios.
 Ninguna herramienta entra solo porque "es de IA". Debe cubrir una capacidad
 (`UNDERSTAND`, `SEARCH`, `NAVIGATE`, `TRACE`, `REMEMBER`, `MODIFY`, `VERIFY`,
 `OBSERVE`), no duplicar lo existente y ser MCP-compatible y compartible. Criterio
-completo en `docs/ai/tooling.md`.
+completo en `.agents/tooling.md`.
 
 ## Adaptadores por host
 

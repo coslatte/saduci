@@ -2,7 +2,7 @@
 
 Backend de microservicios FastAPI para apoyo a la decisión clínica en UCI.
 Python 3.13, PostgreSQL 16.3, `uv`. La arquitectura canónica es
-`docs/sistema/ARCHITECTURE.md`; este archivo resume las reglas operativas del
+`${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md`; este archivo resume las reglas operativas del
 backend.
 
 ## Servicios y puertos
@@ -62,7 +62,7 @@ en Docker el contexto de build es `apps/core` y cada `Dockerfile` copia
 - Código compartido en `src/shared_core/`.
 - `compose.yaml` y `.env.example` son la configuración de la pila; los tests van
   en `tests/`.
-- Sin carpetas `docs/` locales: la documentación vive en `docs/sistema/`.
+- Sin carpetas `docs/` locales: la documentación vive en `${SADUCI_DOCS_ROOT}/sistema/`.
 
 ## Estilo y lint
 
@@ -95,9 +95,9 @@ en Docker el contexto de build es `apps/core` y cada `Dockerfile` copia
 
 ## Documentación
 
-- Canónica en `docs/sistema/`: `CHANGELOG.md`, `ARCHITECTURE.md`,
+- Canónica en `${SADUCI_DOCS_ROOT}/sistema/`: `CHANGELOG.md`, `ARCHITECTURE.md`,
   `API_ENDPOINTS.md`, `RUNNING.md`, `DEPLOY.md`. Registrar cambios técnicos en
   `CHANGELOG.md` y mantener `ARCHITECTURE.md` alineado con el comportamiento
   real.
-- Si cambia la superficie del gateway, actualizar `docs/sistema/API_ENDPOINTS.md`.
+- Si cambia la superficie del gateway, actualizar `${SADUCI_DOCS_ROOT}/sistema/API_ENDPOINTS.md`.
 - Detalle en `apps/core/.agents/skills/documentation-policy/SKILL.md`.

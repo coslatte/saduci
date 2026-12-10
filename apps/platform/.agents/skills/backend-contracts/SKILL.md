@@ -44,7 +44,7 @@ Reglas inviolables:
 
 1. **Verifica la fuente del contrato.** El backend expone `/openapi.json` en
    el gateway. Los schemas viven en
-   `apps/core/src/shared_core/schemas/`. `docs/sistema/API_ENDPOINTS.md`
+   `apps/core/src/shared_core/schemas/`. `${SADUCI_DOCS_ROOT}/sistema/API_ENDPOINTS.md`
    documenta la superficie, pero la fuente es el código.
 2. **Usa el grafo, no la suposición.** Para saber quién llama a un endpoint o
    qué consume un schema: `search_graph` y `trace_path` del MCP
@@ -62,8 +62,8 @@ Cuando cambies un schema en `shared_core`:
 3. Actualiza el test del mock. Los tests respetan los schemas: **deben fallar**
    hasta que los actualices. Un test que sigue pasando tras un cambio de
    contrato está mal escrito.
-4. Actualiza `docs/sistema/API_ENDPOINTS.md` si cambia la superficie del gateway.
-5. Anota el cambio en `docs/sistema/CHANGELOG.md`.
+4. Actualiza `${SADUCI_DOCS_ROOT}/sistema/API_ENDPOINTS.md` si cambia la superficie del gateway.
+5. Anota el cambio en `${SADUCI_DOCS_ROOT}/sistema/CHANGELOG.md`.
 
 ## Errores: no los adornes
 

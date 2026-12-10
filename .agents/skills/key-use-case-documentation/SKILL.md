@@ -17,9 +17,9 @@ Usa este flujo al modificar código que cambia lo que una persona clínica o adm
 
 ## Mantén las fuentes coordinadas
 
-1. Verifica el recorrido en el código y los contratos actuales. `docs/sistema/ARCHITECTURE.md` es la arquitectura técnica; el código es autoridad para contratos y comportamiento actual.
-2. Actualiza la sección de `docs/sistema/ARCHITECTURE.md` que cambió. Actualiza `docs/sistema/API_ENDPOINTS.md` si cambia la superficie HTTP, y registra el cambio relevante en `docs/sistema/CHANGELOG.md`.
-3. Actualiza la fuente D2 correspondiente en `docs/sistema/diagramas/*.d2`. La arquitectura general debe reflejar todo cambio entre capas o servicios; los diagramas de módulo deben reflejar cambios de flujo dentro de ese caso de uso.
+1. Verifica el recorrido en el código y los contratos actuales. `${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md` es la arquitectura técnica; el código es autoridad para contratos y comportamiento actual.
+2. Actualiza la sección de `${SADUCI_DOCS_ROOT}/sistema/ARCHITECTURE.md` que cambió. Actualiza `${SADUCI_DOCS_ROOT}/sistema/API_ENDPOINTS.md` si cambia la superficie HTTP, y registra el cambio relevante en `${SADUCI_DOCS_ROOT}/sistema/CHANGELOG.md`.
+3. Actualiza la fuente D2 correspondiente en `${SADUCI_DOCS_ROOT}/sistema/diagramas/*.d2`. La arquitectura general debe reflejar todo cambio entre capas o servicios; los diagramas de módulo deben reflejar cambios de flujo dentro de ese caso de uso.
 4. Regenera las imágenes mediante `scripts/render_diagrams.sh`. No edites a mano GIF o SVG generados.
 5. Revisa el README español e inglés cuando cambie arquitectura general o un flujo mostrado allí; ambos deben enlazar a las imágenes generadas y seguir reflejando la topología actual.
 
@@ -33,5 +33,5 @@ Usa este flujo al modificar código que cambia lo que una persona clínica o adm
 ## Verificación
 
 - Ejecuta `scripts/render_diagrams.sh` y confirma que D2 valida y renderiza todas las fuentes.
-- Ejecuta los chequeos de documentación y código que correspondan al cambio, siguiendo `docs/ai/workflow.md` y los comandos indicados en `AGENTS.md`.
+- Ejecuta los chequeos de documentación y código que correspondan al cambio, siguiendo `.agents/workflow.md` y los comandos indicados en `AGENTS.md`.
 - Comprueba los enlaces relativos de ambos README y revisa el diff para no dejar rutas o módulos obsoletos.

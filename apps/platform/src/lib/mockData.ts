@@ -40,6 +40,11 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
         iconKey: "prediction",
       },
       {
+        label: "Supervivencia en UCI",
+        href: "/hospital-survival",
+        iconKey: "prediction",
+      },
+      {
         label: "Pruebas estadísticas",
         href: "/statistics",
         iconKey: "barchart",

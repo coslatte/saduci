@@ -18,6 +18,7 @@ from app.controllers.proxy import (
 )
 from app.schemas.auth import TokenUser
 from shared_core.schemas.diagnosis import DiagnosisResponse
+from shared_core.schemas.hospital_survival import HospitalSurvivalRequest
 from app.websocket.manager import manager
 from shared_core.schemas import (
     PlatformExplanationRequest,
@@ -27,6 +28,16 @@ from shared_core.schemas import (
 )
 
 router = APIRouter(tags=["predictions"])
+
+
+@router.post("/hospital-survival")
+async def predict_hospital_survival(
+    prediction_data: HospitalSurvivalRequest,
+    current_user: TokenUser = Depends(get_current_user),
+):
+    return await _proxy_with_user(
+        prediction_client, "/hospital-survival", prediction_data.model_dump(mode="json"), current_user
+    )
 
 
 @router.post("/api/predictions")

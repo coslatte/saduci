@@ -4,7 +4,7 @@
 # solo delega para que puedas usar `make` desde la raiz.
 #
 # Desarrollo local (sin Docker):  make up
-# Despliegue en servidor (Docker): ver docs/sistema/DEPLOY.md
+# Despliegue en servidor (Docker): ver la guía en la documentación [private] de SADUCI.
 
 PY      ?= python
 SADUCI  := scripts/saduci.py
@@ -29,7 +29,7 @@ help:
 	@echo "    make test         suite de tests del backend"
 	@echo "    make build        build de produccion del frontend"
 	@echo ""
-	@echo "  Servidor (ver docs/sistema/DEPLOY.md):"
+	@echo "  Servidor: consulta apps/core/compose.yaml y la guía en [private]."
 	@echo "    make secrets      genera secretos reales en apps/core/.env"
 	@echo "    make deploy-check valida compose.yaml contra el codigo"
 	@echo "    make deploy-up    levanta el stack con Docker"
